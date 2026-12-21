@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest lecture dates 2027 | Creative and Digital Industries — UAL Creative Computing Institute</title>
+<link rel="stylesheet" href="course.css">
+<header>UAL Creative Computing Institute <small>IU000277 / Spring 2027</small></header>
+<main>
+<div>
+<h1>Creative <br>and Digital <br>Industries</h1>
+<pre aria-hidden="true">                .::::::.
+               .:oooooo:..
+              .:oo+++++o::.
+..          ..:o+++**+++o::.
+::.        .::o++******++oo:.        ..
+oo:...  ...:oo++**+++++**++o::..  ...:o
+++oo::::::oo++**++++++++**++oo:::::::o+
+*+++oooooo+++**++oooooo+++**++oooooo+++
++***++++++***+++oo::::ooo++***++++++***
+o+++******++++oo::::::::ooo+++******+++
+:ooo++++++oooo:::......::::ooo++++++ooo
+.:::::::::::::.............::::::::::::
+ .............             ............
+
+</pre>
+<nav aria-label="Unit">
+  <a href="guest-lecture-dates.html" aria-current="page">Guest lecture dates</a>
+  <a href="index.html">About the unit</a>
+</nav>
+</div>
+<section aria-labelledby="heading">
+<h2 id="heading">Guest lecture dates / 2027</h2>
+<p>Tick all the Wednesdays that work for you, then copy the dates into your email reply. I’ll confirm a date by email.</p>
+<div id="dates"></div>
+<noscript>Please enable JavaScript to view and select dates.</noscript>
+<div class="actions">
+<output aria-live="polite">0 selected</output>
+<button disabled>Copy dates</button>
+</div>
+<textarea hidden readonly rows="6" aria-label="Dates to copy into your reply"></textarea>
+</section>
+</main>
+<footer>BSc (Hons) Creative Computing <small>UAL Creative Computing Institute</small></footer>
+<script>
+// Local schedule. Use Available, Provisional, Confirmed or Unavailable.
+const schedule = {
+ '17 February':'Available',
+ '24 February':'Available',
+ '3 March':'Unavailable',
+ '10 March':'Available',
+ '17 March':'Available',
+ '14 April':'Available',
+ '21 April':'Available',
+ '28 April':'Available',
+ '5 May':'Unavailable',
+ '12 May':'Available',
+ '19 May':'Available'
+}
+
+const list = document.querySelector('#dates')
+const button = document.querySelector('button')
+const output = document.querySelector('output')
+const fallback = document.querySelector('textarea')
+
+for (const [date, status] of Object.entries(schedule)) {
+  if (date === '14 April') {
+    const gap = document.createElement('div')
+    gap.className = 'break'
+    gap.textContent = '+++ Easter break +++'
+    list.append(gap)
+  }
+  const row = document.createElement('label')
+  const box = document.createElement('input')
+  box.type = 'checkbox'
+  box.value = date
+  box.disabled = !['Available','Provisional'].includes(status)
+  const day = document.createElement('time')
+  day.textContent = date
+  const note = document.createElement('span')
+  note.textContent = box.disabled ? 'Unavailable' :
+    status === 'Provisional' ? 'Provisionally held' : 'Available'
+  row.append(box, day, note)
+  list.append(row)
+}
+
+const selected = () => [...list.querySelectorAll('input:checked:enabled')]
+function update() {
+  const count = selected().length
+  button.disabled = count === 0
+  output.textContent = count + ' selected'
+  fallback.hidden = true
+  fallback.value = ''
+}
+list.onchange = update
+window.onpageshow = update
+button.onclick = async () => {
+  const reply = 'I’m available on the following dates in 2027:\n' +
+    selected().map(box => '• Wednesday ' + box.value).join('\n')
+  try {
+    await navigator.clipboard.writeText(reply)
+    output.textContent = 'Copied to clipboard'
+  } catch {
+    fallback.value = reply
+    fallback.hidden = false
+    fallback.focus()
+    fallback.select()
+    output.textContent = 'Copy the selected text below'
+  }
+}
+</script>
+</html>
